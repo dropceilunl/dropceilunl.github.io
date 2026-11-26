@@ -1,0 +1,98 @@
+---
+import { site } from '../config/site';
+import { services } from '../data/services';
+const action = `https://formspree.io/f/${site.formspreeId}`;
+---
+
+<!-- Works without JavaScript (plain POST, Formspree redirects to /thanks/).
+     With JS, submits in place and shows the confirmation inline. -->
+<form method="POST" action={action} data-contact-form class="grid gap-4" enctype="multipart/form-data">
+  <input type="hidden" name="_subject" value="New estimate request from dropceilingsunlimited.com" />
+  <input type="hidden" name="_next" value={`${site.url}/thanks/`} />
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      <span>Name *</span>
+      <input name="name" required autocomplete="name" />
+    </label>
+    <label class="field">
+      <span>Phone *</span>
+      <input name="phone" type="tel" required autocomplete="tel" inputmode="tel" />
+    </label>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="field">
+      <span>Email</span>
+      <input name="email" type="email" autocomplete="email" />
+    </label>
+    <label class="field">
+      <span>City / town</span>
+      <input name="city" autocomplete="address-level2" />
+    </label>
+  </div>
+  <label class="field">
+    <span>Type of project</span>
+    <select name="project_type">
+      <option value="">Choose one…</option>
+      {services.map((s) => <option>{s.name}</option>)}
+      <option>Not sure / other</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>Tell us about the project *</span>
+    <textarea name="message" rows="5" required placeholder="Room size, current ceiling, timeline, anything else that helps."></textarea>
+  </label>
+
+  <p data-form-error class="hidden rounded-md bg-red-50 px-4 py-3 text-sm text-red-800" role="alert"></p>
+
+  <button type="submit" class="btn-primary w-full sm:w-auto">Send request</button>
+  <p class="text-xs text-muted">We'll get back to you as soon as we can. You can also email <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</form>
+
+<div data-form-success class="hidden rounded-lg border border-green-200 bg-green-50 p-6" role="status" tabindex="-1">
+  <p class="font-display text-2xl">Thank you!</p>
+  <p class="mt-2 text-ink-soft">Your request was sent, and we'll get back to you shortly. To add photos or details, email <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</div>
+
+<style>
+  @reference "../styles/global.css";
+  .field {
+    @apply grid gap-1.5 text-sm font-medium;
+  }
+  .field :is(input, select, textarea) {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-base font-normal shadow-sm focus:border-ink focus:outline-none;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const success = document.querySelector<HTMLElement>('[data-form-success]');
+  const error = form?.querySelector<HTMLElement>('[data-form-error]');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    error?.classList.add('hidden');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.classList.add('hidden');
+      success?.classList.remove('hidden');
+      success?.focus();
+    } catch {
+      if (error) {
+        error.textContent = "Sorry, your message didn't go through. Please try again, or email dropceilingunl@gmail.com.";
+        error.classList.remove('hidden');
+      }
+      button.disabled = false;
+      button.textContent = 'Send request';
+    }
+  });
+</script>

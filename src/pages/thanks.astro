@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+---
+
+<Layout title="Thank You" noindex>
+  <section class="container-page py-20 text-center">
+    <h1 class="text-4xl">Thank you!</h1>
+    <p class="mx-auto mt-4 max-w-lg text-lg text-ink-soft">
+      Your request was sent, and we'll get back to you shortly. To add photos or details, email
+      <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+    <a href="/gallery/" class="btn-dark mt-8">Browse our work</a>
+  </section>
+</Layout>

@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCtaBar from '../components/MobileCtaBar.astro';
+import { site } from '../config/site';
+import ogDefault from '../assets/gallery/drop_ceiling_gallery1.jpeg';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Extra JSON-LD objects for this page (Service, FAQPage, …). */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description = site.description, schema = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const og = await getImage({ src: ogDefault, width: 1200, height: 630, fit: 'cover', format: 'jpeg' });
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  description: site.description,
+  url: site.url,
+  email: site.email,
+  logo: `${site.url}/brand/dcu-avatar.png`,
+  image: new URL(og.src, site.url).href,
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Chicago metropolitan area' },
+    ...site.areas.core.map((c) => ({ '@type': 'City', name: `${c}, IL` })),
+    { '@type': 'State', name: 'Illinois' },
+    { '@type': 'State', name: 'Wisconsin' },
+    { '@type': 'State', name: 'Indiana' },
+    { '@type': 'State', name: 'Iowa' },
+  ],
+  knowsAbout: ['Drop ceilings', 'Suspended ceilings', 'Acoustic ceiling tiles', 'Metal stud framing', 'Drywall installation', 'Drywall taping', 'Painting', 'Curved drywall soffits', 'Tray ceilings'],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#16202b" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, site.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify([business, ...schema])} />
+
+    <!-- Forward links from the old site (/#/Gallery, /#/Contact) to the new pages. -->
+    <script is:inline>
+      (function () {
+        var h = location.hash.toLowerCase();
+        if (h.indexOf('#/') !== 0) return;
+        var map = { '#/gallery': '/gallery/', '#/contact': '/contact/' };
+        var to = map[h.replace(/\/$/, '')] || '/';
+        if (to !== location.pathname || location.hash) location.replace(to);
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col pb-16 md:pb-0">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileCtaBar />
+  </body>
+</html>

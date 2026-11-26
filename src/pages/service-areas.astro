@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+---
+
+<Layout
+  title="Service Areas | Chicagoland, Illinois & the Midwest"
+  description="Drop Ceilings Unlimited installs drop ceilings and custom ceilings throughout Chicagoland, with projects across Illinois, Wisconsin, Indiana and Iowa."
+>
+  <section class="container-page py-12 sm:py-16">
+    <p class="eyebrow">Where we work</p>
+    <h1 class="mt-2 text-4xl sm:text-5xl">Service areas</h1>
+    <p class="mt-4 max-w-2xl text-lg text-ink-soft">
+      We're based in {site.primaryArea} and do most of our work in the Chicago metro area. For larger and commercial projects,
+      we've traveled as far as Springfield, Wisconsin, Indiana and Iowa.
+    </p>
+
+    <div class="mt-10 grid gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl">Chicagoland</h2>
+        <p class="mt-2 text-ink-soft">Including:</p>
+        <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
+          {site.areas.core.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-2xl">Across the Midwest</h2>
+        <p class="mt-2 text-ink-soft">Commercial and larger projects in:</p>
+        <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
+          {site.areas.extended.map((a) => <li>{a.name}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-10 rounded-lg bg-accent-soft p-5">
+      Don't see your town? <a href="/contact/" class="font-semibold underline">Ask us</a>. If it's in the Midwest, we can
+      probably help.
+    </p>
+  </section>
+  <CtaBand />
+</Layout>

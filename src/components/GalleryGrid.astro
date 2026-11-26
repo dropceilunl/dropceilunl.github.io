@@ -1,0 +1,132 @@
+---
+import type { GalleryItem } from '../lib/gallery';
+import { categoryLabels } from '../data/local-gallery';
+
+interface Props {
+  items: GalleryItem[];
+  /** Show category filter buttons. */
+  filters?: boolean;
+  /** Load the first N eagerly (above the fold). */
+  eager?: number;
+}
+
+const { items, filters = false, eager = 0 } = Astro.props;
+const categories = [...new Set(items.map((i) => i.category))];
+---
+
+<div data-gallery>
+  {
+    filters && categories.length > 1 && (
+      <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter photos">
+        <button type="button" data-filter="all" aria-pressed="true" class="filter-btn">All</button>
+        {categories.map((c) => (
+          <button type="button" data-filter={c} aria-pressed="false" class="filter-btn">
+            {categoryLabels[c]}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <ul class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+    {
+      items.map((item, i) => (
+        <li class="mb-4 break-inside-avoid" data-category={item.category}>
+          <a
+            href={item.full}
+            data-lightbox
+            data-caption={item.caption}
+            class="group block overflow-hidden rounded-lg bg-wash"
+          >
+            <img
+              src={item.thumb.src}
+              srcset={item.thumb.srcset}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              loading={i < eager ? 'eager' : 'lazy'}
+              decoding="async"
+              class="h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          </a>
+          <p class="mt-2 text-sm text-muted">{item.caption}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <dialog class="lightbox m-auto max-h-dvh max-w-[min(96vw,1400px)] bg-transparent p-0 backdrop:bg-black/85">
+    <figure class="relative">
+      <img alt="" class="max-h-[85dvh] w-auto rounded" />
+      <figcaption class="mt-3 text-center text-white"></figcaption>
+      <button type="button" data-close class="absolute -top-2 right-0 -translate-y-full rounded p-2 text-white" aria-label="Close">
+        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <button type="button" data-prev class="lb-nav left-2" aria-label="Previous photo">‹</button>
+      <button type="button" data-next class="lb-nav right-2" aria-label="Next photo">›</button>
+    </figure>
+  </dialog>
+</div>
+
+<style>
+  @reference "../styles/global.css";
+  .filter-btn {
+    @apply rounded-full border border-line px-4 py-1.5 text-sm font-medium hover:border-ink;
+  }
+  .filter-btn[aria-pressed='true'] {
+    @apply border-ink bg-ink text-white;
+  }
+  .lb-nav {
+    @apply absolute top-1/2 -translate-y-1/2 rounded-full bg-black/50 px-3 pb-1 text-3xl leading-none text-white hover:bg-black/70;
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const dialog = root.querySelector('dialog')!;
+    const img = dialog.querySelector('img')!;
+    const cap = dialog.querySelector('figcaption')!;
+    const visibleLinks = () =>
+      [...root.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')].filter(
+        (a) => !a.closest('li')!.hidden,
+      );
+    let index = 0;
+
+    const show = (i: number) => {
+      const links = visibleLinks();
+      index = (i + links.length) % links.length;
+      const a = links[index];
+      img.src = a.href;
+      img.alt = a.dataset.caption ?? '';
+      cap.textContent = a.dataset.caption ?? '';
+    };
+
+    root.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lightbox]');
+      if (!a) return;
+      e.preventDefault();
+      show(visibleLinks().indexOf(a));
+      dialog.showModal();
+    });
+    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-prev]')!.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-next]')!.addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        root.querySelectorAll<HTMLLIElement>('li[data-category]').forEach((li) => {
+          li.hidden = f !== 'all' && li.dataset.category !== f;
+        });
+      }),
+    );
+  }
+</script>

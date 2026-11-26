@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getGallery } from '../lib/gallery';
+
+const items = await getGallery();
+---
+
+<Layout
+  title="Ceiling Project Gallery | Drop Ceilings & Custom Ceilings"
+  description="Photos of drop ceilings, curved soffits, tiered ring ceilings and LED cove lighting built by Drop Ceilings Unlimited across Chicagoland, from framing to finished space."
+>
+  <section class="container-page py-12 sm:py-16">
+    <p class="eyebrow">Our work</p>
+    <h1 class="mt-2 text-4xl sm:text-5xl">Project gallery</h1>
+    <p class="mt-4 max-w-2xl text-lg text-ink-soft">
+      Finished rooms, plus photos from the middle of the job showing the framing and drywall behind the curves.
+    </p>
+    <div class="mt-10">
+      <GalleryGrid items={items} filters eager={3} />
+    </div>
+  </section>
+  <CtaBand heading="Like what you see?" text="Tell us about your space and we'll help you work out a design." />
+</Layout>

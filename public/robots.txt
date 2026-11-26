@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dropceilingsunlimited.com/sitemap-index.xml

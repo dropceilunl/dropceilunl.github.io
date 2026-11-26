@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 25 140 70"><style>.r{stroke:#16202B}@media (prefers-color-scheme:dark){.r{stroke:#FFFFFF}}</style><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="140" height="120">
+<rect x="0" y="0" width="140" height="120" fill="#fff"/><circle cx="70" cy="60" r="16" fill="#000"/></mask></defs>
+<g mask="url(#m)" fill="none">
+<circle cx="42" cy="60" r="28" class="r" stroke-width="9"/>
+<circle cx="98" cy="60" r="28" class="r" stroke-width="9"/>
+<circle cx="42" cy="60" r="15" stroke="#41B6E6" stroke-width="5"/>
+<circle cx="98" cy="60" r="15" stroke="#41B6E6" stroke-width="5"/>
+</g>
+<polygon points="0,-10 2.5,-4.33 8.66,-5 5,0 8.66,5 2.5,4.33 0,10 -2.5,4.33 -8.66,5 -5,0 -8.66,-5 -2.5,-4.33" transform="translate(70 60) scale(1.35)" fill="#E4002B"/></svg>
