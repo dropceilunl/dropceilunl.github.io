@@ -11,7 +11,9 @@ interface Props {
 }
 
 const { items, filters = false, eager = 0 } = Astro.props;
-const categories = [...new Set(items.map((i) => i.category))];
+// Fixed tab order (Finished, Drywall & Finishing, Framing); a tab only shows if it has photos.
+const present = new Set(items.map((i) => i.category));
+const categories = (Object.keys(categoryLabels) as (keyof typeof categoryLabels)[]).filter((c) => present.has(c));
 ---
 
 <div data-gallery>
