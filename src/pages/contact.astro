@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../config/site';
+---
+
+<Layout
+  title="Contact Us for a Free Estimate"
+  description={`Request a free estimate for drop ceilings, metal framing or drywall. Send us a message or email ${site.email}. Serving Chicagoland and the Midwest.`}
+>
+  <section class="container-page grid gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_1.4fr]">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1 class="mt-2 text-4xl sm:text-5xl">Get a free estimate</h1>
+      <p class="mt-4 text-lg text-ink-soft">
+        Tell us about the project. The more we know about the space, the closer our first estimate will be.
+      </p>
+      <dl class="mt-8 space-y-5">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wide text-muted">Email</dt>
+          <dd><a class="break-all text-xl font-semibold hover:text-accent-strong" href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-wide text-muted">Service area</dt>
+          <dd>{site.primaryArea}, plus projects across Illinois, Wisconsin, Indiana and Iowa. <a class="underline" href="/service-areas/">See areas</a></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="rounded-xl border border-line p-6 shadow-sm sm:p-8">
+      <ContactForm />
+    </div>
+  </section>
+</Layout>

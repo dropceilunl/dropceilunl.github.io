@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/services';
+---
+
+<Layout
+  title="Drop Ceiling, Metal Framing & Drywall Services"
+  description="Drop ceilings, metal stud framing, drywall, custom curved ceilings and ceiling repair across Chicagoland, plus taping and painting through our subcontractors. Free estimates."
+>
+  <section class="container-page py-12 sm:py-16">
+    <p class="eyebrow">Services</p>
+    <h1 class="mt-2 text-4xl sm:text-5xl">What we build</h1>
+    <p class="mt-4 max-w-2xl text-lg text-ink-soft">
+      From a basement drop ceiling to a full commercial build-out with framing, drywall and custom curves, we can take on the whole job.
+    </p>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {
+        services.map((s) => (
+          <article class="rounded-xl border border-line p-6">
+            <h2 class="text-2xl"><a href={`/services/${s.slug}/`} class="hover:text-accent-strong">{s.name}</a></h2>
+            <p class="mt-2 text-ink-soft">{s.summary}</p>
+            <ul class="mt-4 space-y-1 text-sm">
+              {s.benefits.map((b) => <li class="flex gap-2"><span class="text-accent-strong">✓</span>{b}</li>)}
+            </ul>
+            <a href={`/services/${s.slug}/`} class="mt-5 inline-block text-sm font-semibold text-accent-strong">Learn more →</a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</Layout>

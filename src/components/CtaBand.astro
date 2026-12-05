@@ -1,0 +1,24 @@
+---
+import { site } from '../config/site';
+interface Props {
+  heading?: string;
+  text?: string;
+}
+const {
+  heading = 'Ready to talk about your ceiling?',
+  text = 'Tell us about your project and we will get back to you with a free estimate.',
+} = Astro.props;
+---
+
+<section class="bg-ink text-white">
+  <div class="container-page flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between">
+    <div>
+      <h2 class="text-3xl">{heading}</h2>
+      <p class="mt-2 max-w-xl text-white/75">{text}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/contact/" class="btn-primary">Get a Free Estimate</a>
+      <a href={`mailto:${site.email}`} class="btn-outline">Email us</a>
+    </div>
+  </div>
+</section>

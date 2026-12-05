@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { services } from '../data/services';
+import { getFeatured } from '../lib/gallery';
+import hero from '../assets/gallery/drop_ceiling_gallery1.jpeg';
+
+const featured = await getFeatured(6);
+
+const reasons = [
+  { title: `${site.yearsExperience} years of experience`, text: "We've built everything from basic grid ceilings to multi-level curved soffits." },
+  { title: 'Custom designs', text: "Send us a sketch or a photo of a ceiling you like, and we'll tell you what it takes to build it." },
+  { title: 'We come back', text: "Reach out with questions during or after the job. If something isn't right, we fix it." },
+];
+---
+
+<Layout
+  title="Drop Ceiling Installation & Custom Ceilings in Chicagoland"
+  description={site.description}
+>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-ink text-white">
+    <Image
+      src={hero}
+      alt="Finished salon with curved soffits and recessed lighting built by Drop Ceilings Unlimited"
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-10 h-full w-full object-cover opacity-45"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/70 to-transparent"></div>
+    <div class="container-page py-20 sm:py-28 lg:py-36">
+      <p class="eyebrow text-flag!">Serving {site.primaryArea} &amp; the Midwest</p>
+      <h1 class="mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl lg:text-6xl">
+        Drop ceilings &amp; custom ceilings, built right.
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-white/85">
+        Metal framing, drop ceilings and drywall for basements, offices and businesses, plus custom curved and tiered ceilings with built-in LED lighting.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact/" class="btn-primary">Get a Free Estimate</a>
+        <a href="/gallery/" class="btn-outline">See our work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="border-b border-line bg-wash">
+    <ul class="container-page grid grid-cols-2 gap-4 py-5 text-center text-sm font-medium sm:grid-cols-4">
+      <li>{site.yearsExperience} years experience</li>
+      <li>Residential &amp; commercial</li>
+      <li>Custom designs</li>
+      <li>Free estimates</li>
+    </ul>
+  </section>
+
+  <!-- Services -->
+  <section class="container-page py-16 sm:py-20">
+    <p class="eyebrow">What we do</p>
+    <h2 class="mt-2 text-3xl sm:text-4xl">Framing, ceilings and drywall</h2>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        services.map((s) => (
+          <a href={`/services/${s.slug}/`} class="group rounded-xl border border-line p-6 transition-shadow hover:shadow-lg">
+            <h3 class="text-xl group-hover:text-accent-strong">{s.name}</h3>
+            <p class="mt-2 text-ink-soft">{s.summary}</p>
+            <span class="mt-4 inline-block text-sm font-semibold text-accent-strong">Learn more →</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Featured work -->
+  <section class="bg-wash py-16 sm:py-20">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">Our work</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl">Recent projects</h2>
+        </div>
+        <a href="/gallery/" class="btn-dark">See the full gallery</a>
+      </div>
+      <div class="mt-10">
+        <GalleryGrid items={featured} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="container-page py-16 sm:py-20">
+    <p class="eyebrow">Why Drop Ceilings Unlimited</p>
+    <h2 class="mt-2 text-3xl sm:text-4xl">Why hire us</h2>
+    <dl class="mt-10 grid gap-8 md:grid-cols-3">
+      {
+        reasons.map((r) => (
+          <div class="border-l-4 border-flag pl-5">
+            <dt class="font-display text-xl">{r.title}</dt>
+            <dd class="mt-1 text-ink-soft">{r.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- How it works -->
+  <section class="border-t border-line bg-white py-16 sm:py-20">
+    <div class="container-page">
+      <p class="eyebrow">How it works</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl">What to expect</h2>
+      <ol class="mt-10 grid gap-8 md:grid-cols-3">
+        <li><span class="font-display text-4xl text-accent">1</span><h3 class="mt-2 text-xl">Reach out</h3><p class="mt-1 text-ink-soft">Fill out the form or email us. Photos of the space help if you have them.</p></li>
+        <li><span class="font-display text-4xl text-accent">2</span><h3 class="mt-2 text-xl">Free estimate</h3><p class="mt-1 text-ink-soft">We come look at the space, go over your options and give you a price.</p></li>
+        <li><span class="font-display text-4xl text-accent">3</span><h3 class="mt-2 text-xl">We build it</h3><p class="mt-1 text-ink-soft">We frame, hang and finish the ceiling, then clean up before we leave.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

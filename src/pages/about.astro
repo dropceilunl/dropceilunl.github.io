@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import photo from '../assets/gallery/drop_ceiling_gallery18.jpeg';
+
+const trades = [
+  { title: 'Metal framing', text: 'Steel stud walls, soffits and the curved framing behind custom ceilings.' },
+  { title: 'Drop ceilings', text: 'Suspended grid and tile for basements, offices and commercial spaces.' },
+  { title: 'Drywall', text: 'Hanging drywall on walls, ceilings and curved features.' },
+  {
+    title: 'Everything else',
+    text: 'Taping, painting and just about anything else the job needs, through subcontractors we work with.',
+  },
+];
+---
+
+<Layout
+  title="About Us"
+  description={`Drop Ceilings Unlimited does metal framing, drop ceilings and drywall across ${site.primaryArea}, with subcontractors for taping, painting and more. ${site.yearsExperience} years of experience.`}
+>
+  <section class="container-page grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">About us</p>
+      <h1 class="mt-2 text-4xl sm:text-5xl">Framing, ceilings and drywall</h1>
+      <div class="prose-dcu mt-6 text-lg">
+        <!-- TODO: add the owner's own story (name, how they started, crew). -->
+        <p>
+          Drop Ceilings Unlimited has been in the trade for {site.yearsExperience} years. We do metal framing, drop ceilings and
+          drywall, from a basement ceiling to the curved, multi-level soffits in our gallery.
+        </p>
+        <p>
+          When a job needs more, we bring in subcontractors for taping, painting and just about anything else. You can hand us
+          the whole job instead of hiring each trade yourself.
+        </p>
+        <p>
+          We're based in {site.primaryArea} and have worked as far as Springfield, Wisconsin, Indiana and Iowa for homeowners,
+          business owners and general contractors. If something isn't right after we finish, we come back and fix it.
+        </p>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact/" class="btn-primary">Get a Free Estimate</a>
+        <a href="/gallery/" class="btn-dark">See our work</a>
+      </div>
+    </div>
+    <Image
+      src={photo}
+      alt="Spiral ceiling with LED cove lighting and chandelier built by Drop Ceilings Unlimited"
+      widths={[400, 800]}
+      sizes="(min-width: 1024px) 40vw, 100vw"
+      class="mx-auto max-h-[640px] w-auto rounded-xl shadow-xl"
+    />
+  </section>
+
+  <section class="border-t border-line bg-wash py-14">
+    <div class="container-page">
+      <h2 class="text-3xl">What we do</h2>
+      <dl class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          trades.map((t) => (
+            <div class="border-l-4 border-flag pl-4">
+              <dt class="font-display text-xl">{t.title}</dt>
+              <dd class="mt-1 text-ink-soft">{t.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
