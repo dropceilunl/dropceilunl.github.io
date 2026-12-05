@@ -6,7 +6,7 @@ const action = `https://formspree.io/f/${site.formspreeId}`;
 
 <!-- Works without JavaScript (plain POST, Formspree redirects to /thanks/).
      With JS, submits in place and shows the confirmation inline. -->
-<form method="POST" action={action} data-contact-form class="grid gap-4" enctype="multipart/form-data">
+<form method="POST" action={action} data-contact-form data-email={site.email} class="grid gap-4" enctype="multipart/form-data">
   <input type="hidden" name="_subject" value="New estimate request from dropceilingsunlimited.com" />
   <input type="hidden" name="_next" value={`${site.url}/thanks/`} />
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
@@ -88,7 +88,7 @@ const action = `https://formspree.io/f/${site.formspreeId}`;
       success?.focus();
     } catch {
       if (error) {
-        error.textContent = "Sorry, your message didn't go through. Please try again, or email dropceilingunl@gmail.com.";
+        error.textContent = `Sorry, your message didn't go through. Please try again, or email ${form.dataset.email}.`;
         error.classList.remove('hidden');
       }
       button.disabled = false;
