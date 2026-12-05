@@ -9,6 +9,7 @@ src/data/services.ts      Service pages content
 src/data/local-gallery.ts Fallback gallery + seed data for Sanity
 src/lib/gallery.ts        Loads gallery from Sanity (or local fallback)
 studio/                   Sanity Studio (the owner's photo editor)
+docs/                     Owner photo guide, business email setup (EMAIL-SETUP.md)
 brand/                    Logo source + brand guide (final files in public/brand/)
 ```
 

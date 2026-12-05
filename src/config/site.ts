@@ -9,7 +9,8 @@ export const site = {
   tagline: 'Metal framing, drop ceilings and drywall in Chicagoland',
   description:
     'Metal framing, drop ceilings, drywall and custom curved ceilings for homes, offices and businesses across Chicagoland, plus taping and painting through our subcontractors. 20+ years of experience. Free estimates.',
-  email: 'dropceilingunl@gmail.com',
+  // Forwards to the owner's Gmail via Cloudflare Email Routing (docs/EMAIL-SETUP.md).
+  email: 'info@dropceilingsunlimited.com',
   yearsExperience: '20+',
   formspreeId: 'mnjydlrb',
   primaryArea: 'Chicagoland',
